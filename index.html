@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      #modal,
+      #modal2 {
+        display: none;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      class="flex bg-white border-b border-gray-300 py-3 sm:px-6 px-4 min-h-[75px] tracking-wide relative z-50"
+    >
+      <div
+        class="flex max-w-screen-xl mx-auto w-full justify-between items-center"
+      >
+        <a href="index.html" class="font-bold text-xl">STORE</a>
+
+        <div class="flex items-center space-x-6">
+          <div onclick="openFavs()" class="relative cursor-pointer">
+            <span class="text-2xl">❤️</span>
+            <span
+              id="favCount"
+              class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1.5"
+              >0</span
+            >
+          </div>
+          <div onclick="openSebet()" class="relative cursor-pointer">
+            <span class="text-2xl">🛒</span>
+            <span
+              id="cartCount"
+              class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full px-1.5"
+              >0</span
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div
+      class="font-[sans-serif] p-4 mx-auto lg:max-w-screen-xl md:max-w-4xl sm:max-w-xl"
+    >
+      <div
+        id="productList"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+      ></div>
+    </div>
+
+    <div id="modal">
+      <div
+        class="bg-white p-6 rounded-lg max-w-2xl mx-auto mt-20 max-h-[80vh] overflow-y-auto relative"
+      >
+        <button onclick="openSebet()" class="absolute top-4 right-4 text-2xl">
+          &times;
+        </button>
+        <h2 class="text-xl font-bold mb-4 border-b pb-2">Səbətim</h2>
+        <div id="cartList" class="divide-y divide-gray-200"></div>
+        <ul id="priceList" class="mt-4"></ul>
+      </div>
+    </div>
+
+    <div id="modal2">
+      <div
+        class="bg-white p-6 rounded-lg max-w-2xl mx-auto mt-20 max-h-[80vh] overflow-y-auto relative"
+      >
+        <button onclick="openFavs()" class="absolute top-4 right-4 text-2xl">
+          &times;
+        </button>
+        <h2 class="text-xl font-bold mb-4 border-b pb-2">İstək Siyahısı</h2>
+        <div id="favList" class="divide-y divide-gray-200"></div>
+      </div>
+    </div>
+
+    <script src="App.js"></script>
+  </body>
+</html>
